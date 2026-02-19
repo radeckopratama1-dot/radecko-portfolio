@@ -1,0 +1,574 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --bg-color: #F4F2EE;       /* Warna kertas krem mewah */
+    --text-color: #1A1A1A;     /* Hitam soft (Charcoal) */
+    --line-color: #D1D1D1;     /* Garis pemisah abu-abu halus */
+    --accent-font: 'Cormorant Garamond', serif; /* Font Judul Mewah */
+    --body-font: 'Manrope', sans-serif;         /* Font Teks Modern */
+    --padding-x: 5vw;          /* Jarak kiri-kanan responsif */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased; /* Membuat font terlihat lebih tajam */
+    line-height: 1.5;
+    overflow-x: hidden; /* Mencegah scroll ke samping */
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: 0.3s;
+}
+
+ul { list-style: none; }
+
+/* =========================================
+   2. UTILITIES
+   ========================================= */
+.container {
+    padding: 0 var(--padding-x);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    display: block;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.italic { 
+    font-style: italic; 
+    font-weight: 400; 
+}
+
+/* =========================================
+   3. HEADER & NAVIGATION
+   ========================================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem var(--padding-x);
+    position: fixed; /* Agar menu tetap di atas saat scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(244, 242, 238, 0.9); /* Sedikit transparan */
+    backdrop-filter: blur(5px); /* Efek blur di belakang menu */
+}
+
+.logo {
+    font-family: var(--body-font);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.nav a {
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    position: relative;
+    font-weight: 500;
+}
+
+/* Efek garis bawah saat hover menu */
+.nav a::after {
+    content: '';
+    position: absolute;
+    width: 0; 
+    height: 1px;
+    bottom: -5px; 
+    left: 0;
+    background: currentColor;
+    transition: 0.3s ease-in-out;
+}
+
+.nav a:hover::after { width: 100%; }
+
+/* =========================================
+   4. HERO SECTION (JUDUL BESAR)
+   ========================================= */
+.hero {
+    min-height: 90vh; /* Tinggi hampir selayar penuh */
+    display: flex;
+    align-items: center;
+    padding-top: 10vh;
+}
+
+.hero-title {
+    font-family: var(--accent-font);
+    /* Kita ubah: Minimal 2.5rem, Ideal 5vw, Maksimal 4.5rem */
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    font-weight: 300;
+    line-height: 1.2; /* Sedikit direnggangkan biar lebih lega */
+    color: var(--text-color);
+    margin-bottom: 20px; /* Memberi jarak ke teks kecil di bawahnya */
+}
+
+.line { display: block; overflow: hidden; } /* Untuk animasi text reveal */
+
+.hero-sub {
+    margin-top: 3rem;
+    max-width: 450px;
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* =========================================
+   5. WORK LIST (LIST PENGALAMAN)
+   ========================================= */
+.work-section { padding: 10vh 0; }
+
+/* Wrapper link agar bisa diklik sebaris penuh */
+.project-link-wrapper {
+    display: block;
+    color: inherit; /* Warisi warna teks (jangan biru) */
+}
+
+.project-item {
+    border-top: 1px solid var(--line-color);
+    padding: 3rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+/* Garis penutup di item terakhir */
+.project-link-wrapper:last-child .project-item,
+.project-item:last-child { 
+    border-bottom: 1px solid var(--line-color); 
+}
+
+/* Efek Hover Baris */
+.project-item:hover {
+    padding-left: 2rem; /* Geser kanan sedikit */
+    background-color: #e3e1dd; /* Warna sedikit lebih gelap */
+}
+
+.project-info { 
+    display: flex; 
+    align-items: baseline; 
+    gap: 3rem; 
+    flex-wrap: wrap; 
+    width: 100%;
+}
+
+.project-year {
+    font-size: 0.9rem;
+    color: #888;
+    font-family: var(--body-font);
+    min-width: 50px;
+}
+
+.project-title {
+    font-family: var(--accent-font);
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-right: auto; /* Dorong elemen berikutnya ke kanan */
+}
+
+.project-cat {
+    font-size: 0.9rem;
+    color: #666;
+    font-family: var(--body-font);
+    letter-spacing: 0.5px;
+}
+
+/* Tombol "View Case" / Panah */
+.project-link {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0; /* Sembunyi normalnya */
+    transform: translateX(-20px);
+    transition: 0.4s;
+    white-space: nowrap; /* Teks jangan turun baris */
+}
+
+/* Munculkan tombol saat hover */
+.project-link-wrapper:hover .project-link,
+.project-item:hover .project-link {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================================
+   6. ABOUT / PROFILE SECTION
+   ========================================= */
+.about-section { 
+    padding: 10vh 0; 
+    background: #fff; /* Background putih agar kontras dengan krem */
+}
+
+.manifesto {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-family: var(--accent-font);
+    line-height: 1.4;
+    margin-bottom: 3rem;
+    max-width: 900px;
+}
+
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    border-top: 1px solid var(--line-color);
+    padding-top: 2rem;
+}
+
+.services-list li {
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.services-list li::before {
+    content: '•';
+    color: #999;
+    margin-right: 10px;
+}
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+.footer {
+    padding: 10vh 0 5vh;
+    background-color: #1A1A1A; /* Footer Gelap */
+    color: #F4F2EE; /* Teks Krem */
+}
+
+.footer-title {
+    font-family: var(--accent-font);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 4rem;
+    line-height: 1.2;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.email-link { 
+    font-size: 1.2rem; 
+    border-bottom: 1px solid transparent;
+}
+.email-link:hover { border-bottom: 1px solid var(--bg-color); }
+
+.socials a { 
+    margin-right: 20px; 
+    font-size: 0.9rem; 
+    color: #999; 
+}
+.socials a:hover { color: #fff; }
+
+.copyright { font-size: 0.8rem; color: #555; }
+
+/* =========================================
+   8. ANIMATIONS (JAVASCRIPT HELPER)
+   ========================================= */
+/* Class ini akan ditambahkan oleh JS saat scroll */
+.reveal {
+    animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(100%);
+}
+
+/* Delay animasi baris per baris */
+.line:nth-child(1) { animation-delay: 0.2s; }
+.line:nth-child(2) { animation-delay: 0.4s; }
+.line:nth-child(3) { animation-delay: 0.6s; }
+
+.reveal-delay { 
+    opacity: 0; 
+    animation: fadeIn 1s ease forwards 1s; 
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* =========================================
+   9. RESPONSIVE (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Hero */
+    .hero { min-height: 70vh; }
+    .hero-title { font-size: 3rem; } /* Kecilin dikit font judul di HP */
+
+    /* Header Navigasi Mobile */
+    .header {
+        flex-direction: column; /* Logo di atas, menu di bawah */
+        gap: 15px;
+        padding: 1.5rem var(--padding-x);
+        background: rgba(244, 242, 238, 0.95);
+    }
+
+    .nav { 
+        display: flex; /* Munculkan kembali */
+        gap: 20px;
+        font-size: 0.8rem;
+    }
+
+    .nav a { margin-left: 0; }
+    
+    /* Sembunyikan tombol contact yang kotak biar ga sempit, ganti text biasa */
+    .contact-btn {
+        border: none;
+        padding: 0;
+        border-radius: 0;
+    }
+    .contact-btn:hover { background: none; color: var(--text-color); }
+
+    /* List Item */
+    .project-item { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 1rem; 
+        padding: 2rem 0;
+    }
+    
+    .project-info { gap: 0.5rem; flex-direction: column; }
+    .project-title { font-size: 1.8rem; }
+    .project-link { display: none; }
+    .project-cat { margin-left: 0; font-style: italic; font-size: 0.85rem; }
+    
+    /* Footer */
+    .footer-title { font-size: 2rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0; 
+    animation: fadeIn 1s ease forwards 2s; /* Muncul telat biar elegan */
+}
+
+.scroll-indicator span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 40px;
+    background: #ccc;
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #1A1A1A;
+    animation: scrollDown 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+@keyframes scrollDown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+/* =========================================
+   10. GALLERY / DOCUMENTATION
+   ========================================= */
+.gallery-section {
+    padding-bottom: 10vh;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Membuat grid responsif otomatis */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    height: 400px; /* Tinggi seragam agar rapi */
+    background-color: #e0e0e0; /* Placeholder warna abu */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    transition: transform 0.6s ease;
+    filter: grayscale(100%); /* Efek hitam putih biar elegan */
+}
+
+/* Hover Effect: Gambar jadi berwarna & zoom sedikit */
+.gallery-item:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: #fff;
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.4s;
+}
+
+.gallery-item:hover .caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Update Bagian Hero agar bersebelahan */
+.hero-split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    min-height: 90vh; /* Pastikan tinggi cukup */
+}
+
+.hero-text {
+    flex: 1.2; /* Teks ambil porsi lebih besar sedikit */
+}
+
+.hero-image {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 400px; /* Batasi ukuran foto */
+    border-radius: 10px; /* Opsional: lengkungan sudut */
+    object-fit: cover;
+    /* Efek bayangan halus agar foto 'pop-up' */
+    box-shadow: 20px 20px 0px rgba(0,0,0,0.05); 
+}
+
+/* Responsive Mobile (HP): Foto pindah ke bawah atau hilang */
+@media (max-width: 768px) {
+    .hero-split {
+        flex-direction: column-reverse; /* Foto di atas, teks di bawah (atau sebaliknya) */
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .hero-image img {
+        max-width: 250px; /* Foto lebih kecil di HP */
+        margin-bottom: 30px;
+    }
+}
+
+/* Hover Image Styles */
+.project-item {
+    position: relative; /* Penting untuk posisi absolut gambar */
+    overflow: hidden; /* Agar gambar tidak keluar kotak */
+}
+
+.hover-img {
+    position: absolute;
+    top: 50%;
+    left: 60%; /* Muncul di agak kanan */
+    transform: translate(-50%, -50%) scale(0.8) rotate(-5deg); /* Miring dikit biar artistik */
+    width: 250px;
+    height: 150px;
+    object-fit: cover;
+    opacity: 0; /* Sembunyi normalnya */
+    transition: all 0.4s ease;
+    pointer-events: none; /* Agar mouse tidak terhalang gambar */
+    z-index: 1;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Saat Link Di-Hover: */
+.project-link-wrapper:hover .hover-img {
+    opacity: 1; /* Muncul! */
+    transform: translate(-50%, -50%) scale(1) rotate(0deg); /* Animasi gerak */
+    left: 50%; /* Geser ke tengah */
+}
+
+/* Sembunyikan efek ini di HP (karena HP ga ada mouse hover) */
+@media (max-width: 768px) {
+    .hover-img { display: none; }
+}
+
+/* Update Layout About */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Kiri lebih kecil, Kanan lebih besar */
+    gap: 60px;
+    align-items: start;
+}
+
+.about-photo img {
+    width: 100%;
+    border-radius: 5px;
+    filter: grayscale(100%); /* Hitam putih biar elegan */
+    transition: 0.5s;
+}
+
+.about-photo img:hover {
+    filter: grayscale(0%); /* Jadi berwarna pas dihover */
+}
+
+/* Responsive HP */
+@media (max-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1fr; /* Jadi 1 kolom */
+    }
+    .about-photo {
+        max-width: 300px;
+        margin-bottom: 30px;
+    }
+}
